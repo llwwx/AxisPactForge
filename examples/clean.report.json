@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "samples": 1,
+    "violations": 0
+  },
+  "details": {
+    "samples": [
+      {
+        "id": "ok",
+        "symbols": {
+          "B": 3
+        },
+        "errors": []
+      }
+    ]
+  }
+}

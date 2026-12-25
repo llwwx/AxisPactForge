@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "logits": {
+      "axes": [
+        "batch",
+        "classes"
+      ],
+      "sizes": [
+        "B",
+        3
+      ],
+      "dtype": "float32"
+    },
+    "mask": {
+      "axes": [
+        "batch"
+      ],
+      "sizes": [
+        "B"
+      ],
+      "dtype": "bool"
+    }
+  },
+  "samples": [
+    {
+      "id": "ok",
+      "outputs": {
+        "logits": {
+          "axes": [
+            "batch",
+            "classes"
+          ],
+          "sizes": [
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "mask": {
+          "axes": [
+            "batch"
+          ],
+          "sizes": [
+            3
+          ],
+          "dtype": "bool"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "samples": 1,
+    "violations": 1
+  },
+  "details": {
+    "samples": [
+      {
+        "id": "swap",
+        "symbols": {},
+        "errors": [
+          {
+            "output": "logits",
+            "reason": "axes"
+          }
+        ]
+      }
+    ]
+  }
+}

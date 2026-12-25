@@ -1,0 +1,33 @@
+{
+  "contract": {
+    "logits": {
+      "axes": [
+        "batch",
+        "classes"
+      ],
+      "sizes": [
+        "B",
+        3
+      ],
+      "dtype": "float32"
+    }
+  },
+  "samples": [
+    {
+      "id": "swap",
+      "outputs": {
+        "logits": {
+          "axes": [
+            "classes",
+            "batch"
+          ],
+          "sizes": [
+            3,
+            3
+          ],
+          "dtype": "float32"
+        }
+      }
+    }
+  ]
+}
