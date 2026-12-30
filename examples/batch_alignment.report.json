@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "samples": 1,
+    "violations": 1
+  },
+  "details": {
+    "samples": [
+      {
+        "id": "ok",
+        "symbols": {
+          "B": 3
+        },
+        "errors": [
+          {
+            "symbol": "B",
+            "actual": 3,
+            "min": 2,
+            "max": 8,
+            "multiple_of": 2,
+            "reason": "symbol_rule"
+          }
+        ]
+      }
+    ]
+  }
+}

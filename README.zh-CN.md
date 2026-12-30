@@ -12,6 +12,24 @@
 
 </div>
 
+## 一分钟上手 · 多个输出形状一致，设备仍可能无法运行
+
+预测张量和掩码都给出 `B = 3`，设备只接受 2 至 8 的偶数批量。设置 `"symbol_rules":{"B":{"min":2,"max":8,"multiple_of":2}}` 即可发现不兼容。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python axispactforge.py examples/batch_alignment.json --json
+```
+
+[完整输入](examples/batch_alignment.json) · [完整报告](examples/batch_alignment.report.json) · 退出码 `1` · `details.samples[0].errors`
+
+```json
+[{"symbol": "B", "actual": 3, "min": 2, "max": 8, "multiple_of": 2, "reason": "symbol_rule"}]
+```
+
+规则名须对应 `contract` 里的符号。`min`、`max`、`multiple_of` 至少提供一个，默认分别为 1、10¹²、1，两端都包含。无解规则按输入错误处理。每个样本对同一符号的首次绑定只检查一次，后续尺寸不一致仍单列错误。这里只验证声明的元数据。
+
 ## 为什么用 AxisPactForge
 
 - 方形张量掩盖轴交换。

@@ -12,6 +12,24 @@
 
 </div>
 
+## One minute · A consistent batch can still break a device kernel
+
+Logits and mask agree on `B = 3`. The runtime accepts only even batches from 2 through 8. Set `"symbol_rules":{"B":{"min":2,"max":8,"multiple_of":2}}` to catch the incompatibility.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python axispactforge.py examples/batch_alignment.json --json
+```
+
+[Input](examples/batch_alignment.json) · [Full report](examples/batch_alignment.report.json) · Exit `1` · `details.samples[0].errors`
+
+```json
+[{"symbol": "B", "actual": 3, "min": 2, "max": 8, "multiple_of": 2, "reason": "symbol_rule"}]
+```
+
+Each rule names a symbol in `contract`. Inclusive `min`, `max` and `multiple_of` default to 1, 10¹² and 1. Use at least one of them. An impossible rule is an input error. Each sample checks the first binding of each symbol once. Inconsistent uses still produce separate size errors. This checks declared metadata only.
+
 ## Why AxisPactForge?
 
 - Square tensors hide a transpose.

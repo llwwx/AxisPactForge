@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Catch semantic shape mismatches even when tensor sizes happen to match."""
 
 from __future__ import annotations
 
@@ -51,12 +51,51 @@ PROJECT = "AxisPactForge"
 TAGLINE = "Catch semantic shape mismatches even when tensor sizes happen to match."
 
 
+def _symbol_rules(contract, config):
+    symbols = {s for output in contract.values() for s in output["sizes"] if isinstance(s, str)}
+    if not isinstance(config, dict):
+        raise ValueError("symbol_rules must be an object")
+    rules = {}
+    for symbol, rule in config.items():
+        if (
+            symbol not in symbols
+            or not isinstance(rule, dict)
+            or not rule
+            or rule.keys() - {"min", "max", "multiple_of"}
+        ):
+            raise ValueError(f"invalid rule for symbol {symbol!r}")
+        low = integer(rule.get("min", 1), 1, 10**12)
+        high = integer(rule.get("max", 10**12), 1, 10**12)
+        step = integer(rule.get("multiple_of", 1), 1, 10**12)
+        if ((low + step - 1) // step) * step > high:
+            raise ValueError(f"no valid size for symbol {symbol!r}")
+        rules[symbol] = (low, high, step)
+    return rules
+
+
+def _size_violations(bindings, rules):
+    for symbol in sorted(bindings.keys() & rules.keys()):
+        value = bindings[symbol]
+        low, high, step = rules[symbol]
+        if not low <= value <= high or value % step:
+            yield {
+                "symbol": symbol,
+                "actual": value,
+                "min": low,
+                "max": high,
+                "multiple_of": step,
+                "reason": "symbol_rule",
+            }
+
+
 def analyze(data, base_dir):
     c = data["contract"]
     if not isinstance(c, dict) or not c:
         raise ValueError("empty contract")
 
     def validate(v, symbolic):
+        if not isinstance(v, dict):
+            raise ValueError("tensor description must be an object")
         a = v["axes"]
         s = v["sizes"]
         d = v["dtype"]
@@ -77,6 +116,7 @@ def analyze(data, base_dir):
 
     for v in c.values():
         validate(v, True)
+    rules = _symbol_rules(c, data.get("symbol_rules", {}))
     seen = set()
     out = []
     count = 0
@@ -107,6 +147,7 @@ def analyze(data, base_dir):
                     errors.append(
                         {"output": n, "axis": a, "expected": e, "actual": v, "reason": "size"}
                     )
+        errors.extend(_size_violations(bindings, rules))
         count += len(errors)
         out.append({"id": k, "symbols": bindings, "errors": errors})
     if not out:
@@ -130,7 +171,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
