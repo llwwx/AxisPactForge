@@ -58,7 +58,7 @@ axispactforge examples/flagged.json
 
 ## How it works
 
-Validate named output axes, data types and globally shared symbolic size bindings within each sample. Report exact tensor and axis failures, plus absent and unexpected outputs.
+Compare each sample with the complete output inventory. Missing and extra outputs, dtype changes and axis mismatches are reported separately. For matching axes, the first occurrence of a symbolic size binds its value across all outputs in that sample. The next sample starts with fresh bindings.
 
 ## Integration
 
@@ -99,7 +99,7 @@ axispactforge examples/clean.json --json > report.json
 
 ## Input and output
 
-contract: map name to {axes:[names],sizes:[positive integer or symbolic string],dtype}; samples: id and outputs with axes, integer sizes and dtype. Symbolic sizes bind per sample across outputs.
+`contract` maps output names to `axes`, `sizes` and `dtype`. Axis names must be unique within a tensor and align one-to-one with sizes. Each `samples` entry has a unique `id` and `outputs`. Measured sizes are integers from 1 to 10¹². Contract sizes also accept nonempty symbolic strings.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -133,7 +133,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Axis labels must originate from the actual adapter; shape alone cannot infer semantic ordering. Strict output inventory.
+Use labels from the actual adapter. Equal dimensions can hide a transpose, so shape alone cannot identify axis semantics.
 
 ## Development
 

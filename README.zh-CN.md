@@ -58,7 +58,7 @@ axispactforge examples/flagged.json
 
 ## 工作原理
 
-contract 为各输出声明 axes、sizes 和 dtype。samples 逐项提供 id 与 outputs。正整数表示固定大小，同一条样本中的同名符号必须绑定到同一大小。
+逐样本比对完整输出清单，分别报告缺失、多余、类型变化和轴名错位。轴名及顺序一致时，符号尺寸第一次出现的值会约束同一样本的所有输出。下一条样本会重新绑定。
 
 ## 集成示例
 
@@ -99,7 +99,7 @@ axispactforge examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`contract` 为各输出指定 `axes`、`sizes` 和 `dtype`。同一张量内轴名须唯一，且与尺寸一一对应。`samples` 每项提供唯一 `id` 与 `outputs`。实测尺寸为 1 至 10¹² 的整数，契约中的尺寸也可使用非空符号字符串。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -133,7 +133,7 @@ axispactforge [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-轴名由适配器提供，单看形状无法推断语义。
+请从实际适配器获取轴名。长度相同的维度可能掩盖转置，单靠形状无法判断各轴语义。
 
 ## 开发验证
 
