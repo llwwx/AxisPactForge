@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="AxisPactForge · 命名维度、符号大小、数据类型和输出集合契约" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="AxisPactForge · 共享批次大小为 3，未落在允许的偶数刻度上" width="100%">
 
-**命名维度、符号大小、数据类型和输出集合契约**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**推理前检查张量形状、轴名和数据类型，提前发现动态维度不符合设备约束的问题。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/AxisPactForge/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+模型输出和掩膜的批次大小完全一致，设备仍可能拒绝执行。除了跨输出的一致性，还要核对**设备允许哪些取值**。
 
 ## 一分钟上手 · 多个输出形状一致，设备仍可能无法运行
 
@@ -30,13 +30,17 @@ python axispactforge.py examples/batch_alignment.json --json
 
 规则名须对应 `contract` 里的符号。`min`、`max`、`multiple_of` 至少提供一个，默认分别为 1、10¹²、1，两端都包含。无解规则按输入错误处理。每个样本对同一符号的首次绑定只检查一次，后续尺寸不一致仍单列错误。这里只验证声明的元数据。
 
+<img src="assets/demo.zh-CN.svg" alt="batch_alignment.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 AxisPactForge
 
 - 方形张量掩盖轴交换。
 - 掩膜的批次大小不同。
 - 导出后数据类型改变。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · violations" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="共享批次大小为 3，未落在允许的偶数刻度上" width="100%">
+
+两个输出共用符号 `B`，因此同一个设备约束只报告**一次**违规。该设备可接受的批次大小为 `2、4、6、8`。
 
 ## 快速开始
 
@@ -53,8 +57,6 @@ axispactforge examples/clean.json --json
 ```bash
 axispactforge examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="AxisPactForge 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -136,6 +138,8 @@ axispactforge [-h] [--version] [--json] input
 请从实际适配器获取轴名。长度相同的维度可能掩盖转置，单靠形状无法判断各轴语义。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

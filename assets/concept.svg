@@ -1,31 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>AxisPactForge · Square tensors hide a transpose.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">Square tensors hide a transpose.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="449" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="203" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">samples</text>
-<text x="449" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="277" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="277" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="910" y="193" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="203" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="203" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">samples</text>
-<text x="910" y="267" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="277" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="277" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">A shared batch of three falls outside the allowed even sizes</title>
+<desc id="desc">The symbol ¤B¤ is shared. Two outputs reveal **one** device constraint violation. The compatible batch sizes are ¤2, 4, 6, 8¤.</desc>
+<rect x="0" y="0" width="960" height="352" rx="0" fill="#f0f4fa"/>
+<text x="42" y="54" font-size="31" fill="#121f45" font-weight="700">Shared axis B</text>
+<text style="white-space:pre" x="914" y="53" font-size="20" fill="#213e99" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">2 ≤ B ≤ 8    /    B % 2 = 0</text>
+<path d="M44 75L916 75" fill="none" stroke="#121f45" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.22"/>
+<text x="44" y="119" font-size="18" fill="#121f45" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">logits [3, 3]</text>
+<path d="M225 113L913 113" fill="none" stroke="#213e99" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.2"/>
+<text x="44" y="165" font-size="18" fill="#121f45" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">mask [3]</text>
+<path d="M225 159L913 159" fill="none" stroke="#213e99" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.2"/>
+<rect x="204" y="91" width="36" height="126" rx="7" fill="#ffc579"/>
+<circle cx="222" cy="113" r="7" fill="#121f45"/>
+<circle cx="222" cy="159" r="7" fill="#121f45"/>
+<path d="M97 217L847 217" fill="none" stroke="#121f45" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="97" cy="217" r="12" fill="#213e99" stroke="#f0f4fa" stroke-width="3"/>
+<text x="97" y="258" font-size="21" fill="#213e99" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">2</text>
+<path d="M222 210L222 224" fill="none" stroke="#121f45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="222" y="258" font-size="21" fill="#121f45" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">3</text>
+<circle cx="347" cy="217" r="12" fill="#213e99" stroke="#f0f4fa" stroke-width="3"/>
+<text x="347" y="258" font-size="21" fill="#213e99" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">4</text>
+<path d="M472 210L472 224" fill="none" stroke="#121f45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472" y="258" font-size="21" fill="#121f45" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">5</text>
+<circle cx="597" cy="217" r="12" fill="#213e99" stroke="#f0f4fa" stroke-width="3"/>
+<text x="597" y="258" font-size="21" fill="#213e99" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">6</text>
+<path d="M722 210L722 224" fill="none" stroke="#121f45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="722" y="258" font-size="21" fill="#121f45" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">7</text>
+<circle cx="847" cy="217" r="12" fill="#213e99" stroke="#f0f4fa" stroke-width="3"/>
+<text x="847" y="258" font-size="21" fill="#213e99" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">8</text>
+<text x="43" y="320" font-size="19" fill="#121f45" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">ACTUAL B = 3</text>
+<text style="white-space:pre" x="914" y="320" font-size="18" fill="#213e99" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">ALLOWED   2  4  6  8</text>
 </svg>

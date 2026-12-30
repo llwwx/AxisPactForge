@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="AxisPactForge · Catch semantic shape mismatches even when tensor sizes happen to match." width="100%">
+<img src="assets/banner.svg" alt="AxisPactForge · A shared batch of three falls outside the allowed even sizes" width="100%">
 
-**Catch semantic shape mismatches even when tensor sizes happen to match.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Check shared tensor shapes, axis names and dtypes against dynamic device constraints before inference.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/AxisPactForge/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A model and its mask can agree on the batch size and still fail on the target device. Check **the allowed values** as well as equality across outputs.
 
 ## One minute · A consistent batch can still break a device kernel
 
@@ -30,13 +30,17 @@ python axispactforge.py examples/batch_alignment.json --json
 
 Each rule names a symbol in `contract`. Inclusive `min`, `max` and `multiple_of` default to 1, 10¹² and 1. Use at least one of them. An impossible rule is an input error. Each sample checks the first binding of each symbol once. Inconsistent uses still produce separate size errors. This checks declared metadata only.
 
+<img src="assets/demo.svg" alt="batch_alignment.json · AxisPactForge terminal output and exit 1" width="100%">
+
 ## Why AxisPactForge?
 
 - Square tensors hide a transpose.
 - A mask carries a different batch size.
 - An export changes the output dtype.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · violations" width="100%">
+<img src="assets/concept.svg" alt="A shared batch of three falls outside the allowed even sizes" width="100%">
+
+The symbol `B` is shared. Two outputs reveal **one** device constraint violation. The compatible batch sizes are `2, 4, 6, 8`.
 
 ## Quick start
 
@@ -53,8 +57,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 axispactforge examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="AxisPactForge terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -136,6 +138,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Use labels from the actual adapter. Equal dimensions can hide a transpose, so shape alone cannot identify axis semantics.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

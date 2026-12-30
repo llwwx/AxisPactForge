@@ -1,27 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>AxisPactForge · 命名维度、符号大小、数据类型和输出集合契约</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#78eac6" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#78eac6" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#78eac6" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#78eac6" text-anchor="start">深度学习训练诊断</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">AxisPactForge</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">命名维度、符号大小、数据类型和输出集合契约</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#78eac6"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">violations</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">AxisPactForge</title>
+<desc id="desc">推理前检查张量形状、轴名和数据类型，提前发现动态维度不符合设备约束的问题。</desc>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#121f45"/>
+<path d="M0 0L0 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M20 0L20 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M40 0L40 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M60 0L60 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M80 0L80 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M100 0L100 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M120 0L120 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M140 0L140 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M160 0L160 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M180 0L180 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M200 0L200 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M220 0L220 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M240 0L240 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M260 0L260 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M280 0L280 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M300 0L300 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M320 0L320 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M340 0L340 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M360 0L360 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 0L360 0" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 20L360 20" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 40L360 40" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 60L360 60" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 80L360 80" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 100L360 100" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 120L360 120" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 140L360 140" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 160L360 160" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 180L360 180" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 200L360 200" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 220L360 220" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 240L360 240" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 260L360 260" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M0 280L360 280" fill="none" stroke="#a8d7ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.1"/>
+<path d="M112 48l24 -12 24 12 -24 12Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112 48v20l24 12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M136 60v20l24 -12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M139 62l24 -12 24 12 -24 12Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M139 62v20l24 12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M163 74v20l24 -12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M166 76l24 -12 24 12 -24 12Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M166 76v20l24 12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M190 88v20l24 -12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M85 62l24 -12 24 12 -24 12Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M85 62v20l24 12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M109 74v20l24 -12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M112 76l24 -12 24 12 -24 12Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112 76v20l24 12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M136 88v20l24 -12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M139 90l24 -12 24 12 -24 12Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M139 90v20l24 12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M163 102v20l24 -12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M58 76l24 -12 24 12 -24 12Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 76v20l24 12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M82 88v20l24 -12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M85 90l24 -12 24 12 -24 12Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M85 90v20l24 12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M109 102v20l24 -12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M112 104l24 -12 24 12 -24 12Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112 104v20l24 12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M136 116v20l24 -12v-20Z" fill="#a8d7ff" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M231 99l24 -12 24 12 -24 12Z" fill="#ffc579" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M231 99v20l24 12v-20Z" fill="#ffc579" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M255 111v20l24 -12v-20Z" fill="#ffc579" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M258 113l24 -12 24 12 -24 12Z" fill="#ffc579" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M258 113v20l24 12v-20Z" fill="#ffc579" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M282 125v20l24 -12v-20Z" fill="#ffc579" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M285 127l24 -12 24 12 -24 12Z" fill="#ffc579" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M285 127v20l24 12v-20Z" fill="#ffc579" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.58"/>
+<path d="M309 139v20l24 -12v-20Z" fill="#ffc579" stroke="#121f45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M37 140l83 43M212 167l83 43" fill="none" stroke="#f8faff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="46" y="213" font-size="20" fill="#a8d7ff" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">3 × 3</text>
+<text x="248" y="241" font-size="20" fill="#ffc579" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">3</text>
+<text x="406" y="52" font-size="17" fill="#a8d7ff" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="0.9">张量契约</text>
+<text x="402" y="127" font-size="56" fill="#f8faff" font-weight="700" letter-spacing="-1.4">AxisPactForge</text>
+<text x="407" y="175" font-size="26" fill="#f8faff" font-weight="500">两份输出共用一条轴。</text>
+<text x="407" y="210.1" font-size="26" fill="#f8faff" font-weight="500">同一个错误只报一次。</text>
 </svg>
